@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Umaru Ouwa Tunkara | Web Design 1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:    #1a1208;
+      --cream:  #f5f0e8;
+      --gold:   #b8872a;
+      --rust:   #c0522a;
+      --muted:  #7a6e5f;
+      --border: #d6cfc2;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── HEADER ──────────────────────────────── */
+    header {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 3.5rem 6vw 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 40px,
+          rgba(184,135,42,0.06) 40px,
+          rgba(184,135,42,0.06) 41px
+        );
+      pointer-events: none;
+    }
+
+    .header-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    header h1 span { color: var(--gold); }
+
+    .header-meta {
+      margin-top: 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 2rem;
+      font-size: 0.85rem;
+      color: rgba(245,240,232,0.6);
+      font-weight: 300;
+    }
+
+    .header-meta strong {
+      color: rgba(245,240,232,0.9);
+      font-weight: 500;
+    }
+
+    /* ── MAIN ────────────────────────────────── */
+    main {
+      flex: 1;
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 4rem 6vw;
+      display: flex;
+      flex-direction: column;
+      gap: 3.5rem;
+    }
+
+    /* ── SECTION BLOCKS ──────────────────────── */
+    .section {
+      border-top: 1.5px solid var(--border);
+      padding-top: 2.2rem;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .section:nth-child(1) { animation-delay: 0.05s; }
+    .section:nth-child(2) { animation-delay: 0.15s; }
+    .section:nth-child(3) { animation-delay: 0.25s; }
+    .section:nth-child(4) { animation-delay: 0.35s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-label {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.9rem;
+    }
+
+    .section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+      line-height: 1.2;
+    }
+
+    .section p {
+      color: #3d3427;
+      max-width: 68ch;
+      font-size: 0.97rem;
+    }
+
+    /* ── ACCENT PULL QUOTE ───────────────────── */
+    .pull {
+      border-left: 3px solid var(--rust);
+      padding-left: 1.4rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--rust);
+      margin-top: 1.2rem;
+    }
+
+    /* ── CAREER GOALS LIST ───────────────────── */
+    .goals-list {
+      list-style: none;
+      margin-top: 0.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .goals-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.97rem;
+      color: #3d3427;
+    }
+
+    .goals-list li::before {
+      content: '→';
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 0.05rem;
+    }
+
+    /* ── FOOTER ──────────────────────────────── */
+    footer {
+      background: var(--ink);
+      color: rgba(245,240,232,0.55);
+      text-align: center;
+      padding: 2rem 6vw;
+      font-size: 0.82rem;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+    }
+
+    footer span { color: var(--gold); }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <p class="header-label">DCOMP204 — Web Design 1 &nbsp;·&nbsp; Assignment 1 &nbsp;·&nbsp; Semester 04</p>
+    <h1>Umaru <span>Ouwa</span> Tunkara</h1>
+    <div class="header-meta">
+      <div><strong>Program:</strong> BSEM</div>
+      <div><strong>University:</strong> Limkokwing University of Creative Technology</div>
+      <div><strong>Year:</strong>02</div>
+    </div>
+  </header>
+
+  <!-- BODY / MAIN CONTENT -->
+  <main>
+
+    <!-- Short Bio -->
+    <section class="section">
+      <p class="section-label">About Me</p>
+      <h2>Short Bio</h2>
+      <p>
+        My name is Umaru Ouwa Tunkara, a dedicated student at Limkokwing University of Creative
+        Technology, Sierra Leone. I am currently enrolled in the Bachelor of Science in Entrepreneurship
+        and Management (BSEM) program. I have a strong interest in combining business thinking with
+        digital tools to solve real-world problems in my community and beyond.
+      </p>
+    </section>
+
+    <!-- Why I Study Web Design -->
+    <section class="section">
+      <p class="section-label">My Motivation</p>
+      <h2>Why I Study Web Design</h2>
+      <p>
+        I study web design because the internet is the most powerful platform for business growth in
+        the modern world. Understanding how to design and publish digital content gives me the ability
+        to build a presence for any business idea — from concept to a live website. As an entrepreneur,
+        knowing web design means I am not dependent on others to bring my ideas online.
+      </p>
+      <p class="pull">"The best entrepreneurs are the ones who can build what they imagine."</p>
+    </section>
+
+    <!-- Career Goals -->
+    <section class="section">
+      <p class="section-label">Looking Forward</p>
+      <h2>Career Goals</h2>
+      <ul class="goals-list">
+        <li>Launch a digital agency offering web design and branding services across West Africa.</li>
+        <li>Build an e-commerce platform tailored for Sierra Leonean small businesses.</li>
+        <li>Develop entrepreneurship skills that bridge technology and sustainable business development.</li>
+        <li>Contribute to digital literacy programs that empower youth in my community.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>
+      &copy; <span>Umaru Ouwa Tunkara</span>, BSEM, Semester 04,
+      <!-- Replace 000000 with your actual student ID -->
+      ID: <span>905005607</span>, 02
+    </p>
+  </footer>
+
+</body>
+</html>
